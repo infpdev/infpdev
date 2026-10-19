@@ -9,6 +9,7 @@ import {
 
 type DownloadCounterProps = {
   repo: string | null;
+  contributor?: boolean;
   handleCounterLoad: () => void;
 };
 
@@ -22,12 +23,13 @@ type GithubRelease = {
 
 export function DownloadCounter({
   repo,
+  contributor,
   handleCounterLoad,
 }: DownloadCounterProps) {
   const [downloadCount, setDownloadCount] = useState<number | null>(null);
 
   useEffect(() => {
-    if (!repo) {
+    if (contributor || !repo) {
       handleCounterLoad();
       return;
     }
@@ -114,7 +116,22 @@ export function DownloadCounter({
 
     loadDownloads();
     return () => controller.abort("Counter load aborted");
-  }, [repo, handleCounterLoad]);
+  }, [repo, contributor, handleCounterLoad]);
+
+  if (contributor) {
+    return (
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <div className="ml-auto flex items-center gap-1.5 px-2 hover:bg-accent/10 transition-colors rounded-md py-1.5 text-[12px] text-muted-foreground cursor-small select-none">
+            <span>contributor</span>
+          </div>
+        </TooltipTrigger>
+        <TooltipContent side="left" className="text-xs" sideOffset={7}>
+          <p>contributor, not the owner</p>
+        </TooltipContent>
+      </Tooltip>
+    );
+  }
 
   return downloadCount === null ? null : (
     <Tooltip>

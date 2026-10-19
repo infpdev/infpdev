@@ -135,6 +135,12 @@ html {
     auto;
 }
 
+.cursor-normal {
+  cursor:
+    url("./assets/cursor.png") 12 12,
+    auto !important;
+}
+
 a,
 button,
 .cursor-pointer {

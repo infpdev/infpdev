@@ -86,10 +86,12 @@ function ProjectsMobileLayout({
                 >
                   view on github →
                 </a>
-                {project.githubRepoNameForDownloadCounter && (
+                {(project.contributor ||
+                  project.githubRepoNameForDownloadCounter) && (
                   <div className="absolute right-0 -top-1">
                     <DownloadCounter
-                      repo={project.githubRepoNameForDownloadCounter}
+                      repo={project.githubRepoNameForDownloadCounter ?? null}
+                      contributor={project.contributor}
                       handleCounterLoad={handleCounterLoad}
                     />
                   </div>

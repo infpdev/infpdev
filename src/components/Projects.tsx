@@ -27,6 +27,7 @@ export interface Project {
   screenshot?: string;
   href?: string;
 
+  contributor?: boolean;
   githubRepoNameForDownloadCounter?: string;
 }
 
@@ -64,16 +65,12 @@ function Projects({
   const STEP = CARD_WIDTH + GAP;
 
   const pageInfo = useMemo(() => {
-    const info: { translate: number }[] = [];
+    const pageCount = Math.ceil(allProjects.length / 3);
 
-    for (let page = 0; page < allProjects.length - 2; page++) {
-      info.push({
-        translate: page * STEP,
-      });
-    }
-
-    return info;
-  }, [allProjects, STEP]);
+    return Array.from({ length: pageCount }, (_, page) => ({
+      translate: Math.min(page * 3, allProjects.length - 3) * STEP,
+    }));
+  }, [allProjects.length, STEP]);
 
   const translatePercent = pageInfo[page]?.translate ?? 0;
 
@@ -223,7 +220,8 @@ function Projects({
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative mb-3 flex aspect-video items-center justify-center overflow-hidden rounded-md bg-muted/30"
+                    className={`group relative mb-3 flex aspect-video items-center justify-center overflow-hidden rounded-md bg-muted/30
+                      ${!project.hasVideo && !project.href ? "cursor-normal" : ""}`}
                   >
                     <img
                       src={
@@ -234,7 +232,12 @@ function Projects({
                       alt={`${project.title} preview`}
                       className="absolute inset-0 w-full h-full object-cover opacity-80"
                     />
-                    <Tooltip open={hoveredProject === project.title}>
+                    <Tooltip
+                      open={
+                        hoveredProject === project.title &&
+                        !!(project.hasVideo || project.href)
+                      }
+                    >
                       <TooltipTrigger asChild>
                         {project.hasVideo ? (
                           <div className="relative z-10 w-12 h-12 rounded-full opacity-0 group-hover:opacity-100 transition-all bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 duration-200">
@@ -276,6 +279,7 @@ function Projects({
                     <div className="absolute right-0 -top-1.5">
                       <DownloadCounter
                         repo={project.githubRepoNameForDownloadCounter ?? null}
+                        contributor={project.contributor}
                         handleCounterLoad={handleCounterLoad}
                       />
                     </div>

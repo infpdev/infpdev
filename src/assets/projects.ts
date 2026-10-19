@@ -1,4 +1,5 @@
 import wybmv from "@/assets/wybmv.png";
+import orbs from "@/assets/orbsh.png";
 import { Project } from "@/components/Projects";
 
 export const projects: Project[] = [
@@ -24,5 +25,14 @@ export const projects: Project[] = [
     videoId: "SD39LjpOwfA",
     github: "https://github.com/infpdev/bingeboo",
     hasVideo: true,
+  },
+  {
+    title: "orbshacker",
+    description:
+      "a tool that fakes games to finish discord quests to save your time and sanity",
+    screenshot: orbs,
+    github: "https://github.com/pannenkoekissus/orbshacker",
+    contributor: true,
+    hasVideo: false,
   },
 ];
