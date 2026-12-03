@@ -47,6 +47,11 @@ export function DownloadCounter({
       }
 
       const data = await response.json();
+
+      if (data.color === "red") {
+        throw new Error("Shields returned an error: " + data.message);
+      }
+
       if (typeof data.value !== "number") {
         if (force) return data.value;
         throw new Error("Value exceeded 1k. Use GitHub API instead.");
@@ -72,7 +77,7 @@ export function DownloadCounter({
 
       const releases = (await response.json()) as GithubRelease[];
 
-      return releases.reduce(
+      const total = releases.reduce(
         (releaseTotal, release) =>
           releaseTotal +
           (release.assets ?? []).reduce(
@@ -81,6 +86,8 @@ export function DownloadCounter({
           ),
         0,
       );
+
+      return typeof total === "number" ? total : null;
     };
 
     const isAbortError = (error: unknown): boolean => {

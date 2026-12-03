@@ -3,6 +3,7 @@ import {
   AmbientAudioToggle,
   Ded,
   Redirect,
+  VirusTotalRedirect,
   About,
   Background,
   Stars,
@@ -97,6 +98,7 @@ const Index = () => {
         />
       )}
       <Redirect />
+      <VirusTotalRedirect />
 
       {/* fixed background image */}
       <Background

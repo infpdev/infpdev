@@ -32,13 +32,13 @@ export interface Project {
 }
 
 const STATIC_PROJECT: Project = {
-  title: "vaultOps",
+  title: "Wingman",
   description:
-    "a toolkit for gtao heists - nosave, fingerprint solvers, ledge-grab, discord rich presence, etc",
-  github: "https://github.com/infpdev/gtao-heist-toolkit",
+    "a wardogs companion utility for simplifying logistics and repetitive in-game inputs.",
+  github: "https://github.com/infpdev/wardogs-wingman",
   hasVideo: true,
-  videoId: "j44mYY3tC10",
-  githubRepoNameForDownloadCounter: "gtao-heist-toolkit",
+  videoId: "penWWLSXyjU",
+  githubRepoNameForDownloadCounter: "wardogs-wingman",
 };
 
 function Projects({

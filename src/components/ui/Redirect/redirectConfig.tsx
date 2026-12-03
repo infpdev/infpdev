@@ -29,7 +29,7 @@ export const REDIRECT_CONFIGS: RedirectConfig[] = [
     value: "2",
     type: "text-redirect",
     title: "vaultOps",
-    message: "Redirecting to vaultsOps → update page",
+    message: "Redirecting to vaultOps → update page",
     yesRedirect:
       "https://github.com/infpdev/gtao-heist-toolkit/blob/main/HOW-TO-UPDATE.md",
   },
@@ -38,7 +38,7 @@ export const REDIRECT_CONFIGS: RedirectConfig[] = [
     value: "3",
     type: "text-redirect",
     title: "vaultOps",
-    message: "Redirecting to vaultsOps → standalone update page",
+    message: "Redirecting to vaultOps → standalone update page",
     yesRedirect:
       "https://github.com/infpdev/gtao-heist-toolkit/blob/main/lib/standalone%20scripts/HOW-TO-UPDATE-STANDALONE.md",
   },
@@ -47,7 +47,7 @@ export const REDIRECT_CONFIGS: RedirectConfig[] = [
     value: "4",
     type: "text-redirect",
     title: "vaultOps",
-    message: "Redirecting to vaultsOps → post-patch NoSave tutorial",
+    message: "Redirecting to vaultOps → post-patch NoSave tutorial",
     yesRedirect: "https://youtu.be/6ZYJPmXAMu4",
   },
   {
@@ -55,8 +55,16 @@ export const REDIRECT_CONFIGS: RedirectConfig[] = [
     value: "5",
     type: "text-redirect",
     title: "vaultOps",
-    message: "Redirecting to vaultsOps → Discord Rich Presence tutorial",
+    message: "Redirecting to vaultOps → Discord Rich Presence tutorial",
     yesRedirect:
       "https://github.com/infpdev/gtao-heist-toolkit/releases/tag/v4.69.69",
+  },
+  {
+    param: "wingman",
+    value: "1",
+    type: "text-redirect",
+    title: "wingman",
+    message: "Redirecting to wingman → suggestion / bug report page",
+    yesRedirect: "https://github.com/infpdev/wardogs-wingman/issues/new/choose",
   },
 ];

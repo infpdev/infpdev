@@ -4,6 +4,15 @@ import { Project } from "@/components/Projects";
 
 export const projects: Project[] = [
   {
+    title: "vaultOps",
+    description:
+      "a toolkit for gtao heists - nosave, fingerprint solvers, ledge-grab, discord rich presence, etc",
+    github: "https://github.com/infpdev/gtao-heist-toolkit",
+    hasVideo: true,
+    videoId: "j44mYY3tC10",
+    githubRepoNameForDownloadCounter: "gtao-heist-toolkit",
+  },
+  {
     title: "Syncify",
     description:
       "an alternative to Spotify jam sessions,\nexcept that this one works without premium :)",
