@@ -47,8 +47,9 @@ export const REDIRECT_CONFIGS: RedirectConfig[] = [
     value: "4",
     type: "text-redirect",
     title: "vaultOps",
-    message: "Redirecting to vaultOps → post-patch NoSave tutorial",
-    yesRedirect: "https://youtu.be/6ZYJPmXAMu4",
+    message: "Redirecting to vaultOps → NoSave tutorials",
+    yesRedirect:
+      "https://github.com/infpdev/gtao-heist-toolkit#nosave-tutorials",
   },
   {
     param: "vaultOps",
