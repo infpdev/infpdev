@@ -15,4 +15,9 @@ export const VIRUSTOTAL_CONFIGS: VirusTotalConfig[] = [
     repository: "https://github.com/infpdev/wardogs-wingman",
     executable: "Wingman-Setup.exe",
   },
+  {
+    project: "hellafast",
+    repository: "https://github.com/infpdev/HellaFast",
+    executable: "HellaFast.zip",
+  },
 ];

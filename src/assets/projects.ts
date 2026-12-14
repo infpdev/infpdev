@@ -13,12 +13,15 @@ export const projects: Project[] = [
     githubRepoNameForDownloadCounter: "gtao-heist-toolkit",
   },
   {
-    title: "Syncify",
+    title: "hellafast",
     description:
-      "an alternative to Spotify jam sessions,\nexcept that this one works without premium :)",
-    videoId: "Z6HunrFj6-w",
-    github: "https://github.com/infpdev/syncify",
-    hasVideo: true,
+      "automates fitgirl downloads and skips countdowns with direct link extraction for download managers",
+    github: "https://github.com/infpdev/HellaFast",
+    screenshot:
+      "https://i.vimeocdn.com/video/2237050173-9315e285ad468aeb0c8ce401ebbd621259af15879db03d6c067aebae58712e7d-d_1280x720.jpg",
+    href: "https://vimeo.com/1255055710?share=copy&fl=sv&fe=ci",
+    hasVideo: false,
+    githubRepoNameForDownloadCounter: "HellaFast",
   },
   {
     title: "will you be my valentine?",
