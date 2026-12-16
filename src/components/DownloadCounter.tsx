@@ -140,7 +140,7 @@ export function DownloadCounter({
     );
   }
 
-  return downloadCount === null ? null : (
+  return downloadCount === null || downloadCount < 10 ? null : (
     <Tooltip>
       <TooltipTrigger asChild>
         <div className="ml-auto flex items-center gap-1.5 px-2 hover:bg-accent/10 transition-colors rounded-md py-1.5 text-[12px] text-muted-foreground cursor-small select-none">
